@@ -28,10 +28,7 @@ const portrait = Object.values(portraits)[0]?.default;
           />
         )
       }
-      <div>
-        <h1>{profile.name}</h1>
-        <p class="arabic" lang="ar" dir="rtl">{profile.nameArabic}</p>
-      </div>
+      <h1>{profile.name}</h1>
     </div>
     <p class="role">{profile.role}</p>
     <p class="lede">{profile.lede}</p>
@@ -72,18 +69,6 @@ const portrait = Object.values(portraits)[0]?.default;
     font: 400 clamp(3rem, 7.2vw, 5.5rem) / 0.98 var(--font-display);
     letter-spacing: -0.015em;
     text-wrap: balance;
-  }
-
-  .arabic {
-    margin: 0.6rem 0 0;
-    font:
-      400 1.5rem/1.4 'Geeza Pro',
-      'Noto Naskh Arabic',
-      'Segoe UI',
-      Tahoma,
-      sans-serif;
-    color: var(--ink-soft);
-    text-align: left;
   }
 
   .role {

@@ -47,7 +47,6 @@ export const site = {
 
 export const profile = {
   name: 'Nayef Alharbi',
-  nameArabic: 'نايف الحربي',
   /** Keep this line the same as the LinkedIn headline, so people recognise the same person everywhere. */
   role: 'Cryptographer. Lattice cryptanalysis and post-quantum security.',
   lede: 'I study how hard lattice-based cryptography is to break in practice.',
