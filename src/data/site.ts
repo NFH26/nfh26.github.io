@@ -69,11 +69,11 @@ export const research = {
   /** The PhD direction mentions the two NIST standards, with links so a reader can check them. */
   direction: {
     before:
-      'For a PhD I want to run careful empirical comparisons of the main attack families (primal, dual, hybrid and learned) against the standardised parameter sets of ',
+      'For a PhD I want to keep working on the concrete security of lattice-based schemes such as ',
     kem: { label: 'ML-KEM (Kyber, FIPS 203)', href: 'https://csrc.nist.gov/pubs/fips/203/final' },
     between: ' and ',
     dsa: { label: 'ML-DSA (Dilithium, FIPS 204)', href: 'https://csrc.nist.gov/pubs/fips/204/final' },
-    after: '. The aim is benchmarks and tools that people can use when they decide what to deploy.',
+    after: '. The exact direction is still open, and I would shape it with my supervisor.',
   },
   topics: [
     'Primal and dual attacks',
@@ -91,11 +91,6 @@ export const publications: readonly Publication[] = [
     detail:
       'MPhil thesis, Queensland University of Technology. Supervisors: Xavier Boyen (principal) and Richi Nayak (associate).',
     status: 'Submission planned for December 2026.',
-  },
-  {
-    title: 'How Reliably Do Transformer Attacks Recover Sparse-Secret LWE?',
-    detail: 'With Xavier Boyen.',
-    status: 'Manuscript in revision.',
   },
 ];
 
@@ -185,7 +180,7 @@ export const contact = {
 
 export const nav: readonly ExternalLink[] = [
   { label: 'Research', href: '#research' },
-  { label: 'Papers', href: '#papers' },
+  { label: 'Thesis', href: '#papers' },
   { label: 'Software', href: '#software' },
   { label: 'Background', href: '#background' },
   { label: 'Contact', href: '#contact' },
