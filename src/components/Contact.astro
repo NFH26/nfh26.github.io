@@ -1,0 +1,62 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import Section from './Section.astro';
+import { contact, profile } from '../data/site';
+
+// The CV link is optional. Put a file named cv.pdf in the public folder and the link appears.
+const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'));
+---
+
+<Section id="contact" title="Contact">
+  <p>{contact.pitch}</p>
+  <div class="lines">
+    <div>
+      <a class="address" data-email href={`mailto:${profile.email}`}>{profile.email}</a>
+      <button type="button" class="btn small" data-copy-email>Copy address</button>
+    </div>
+    <div>
+      <a class="address" href={profile.links.linkedin.href} rel="me noopener">{profile.links.linkedin.label}</a>
+    </div>
+    <div>
+      <a class="address" href={profile.links.github.href} rel="me noopener">{profile.links.github.label}</a>
+    </div>
+    {
+      hasCv && (
+        <div>
+          <a class="btn" href="/cv.pdf">
+            Download my CV (PDF)
+          </a>
+        </div>
+      )
+    }
+  </div>
+</Section>
+
+<script>
+  import { initCopyEmail } from '../scripts/copy-email';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const address = document.querySelector<HTMLElement>('[data-email]');
+  if (button && address) initCopyEmail(button, address);
+</script>
+
+<style>
+  .lines {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .lines div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+
+  .address {
+    font-size: 1.1875rem;
+    overflow-wrap: anywhere;
+  }
+</style>

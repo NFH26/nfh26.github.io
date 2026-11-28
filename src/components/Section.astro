@@ -1,0 +1,44 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="section wrap" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <div class="body">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, var(--measure));
+    gap: 1.25rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  h2 {
+    font: 400 clamp(1.9rem, 3vw, 2.4rem) / 1.1 var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Line the first line of text up with the heading beside it. */
+  .body > :global(:first-child) {
+    margin-top: 0.4rem;
+  }
+
+  @media (max-width: 54rem) {
+    .section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .body > :global(:first-child) {
+      margin-top: 0;
+    }
+  }
+</style>

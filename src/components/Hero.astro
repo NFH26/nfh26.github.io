@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import LatticeFigure from './LatticeFigure.astro';
+import { profile } from '../data/site';
+
+// The portrait is optional. Drop a file named portrait.jpg (or .png, .webp)
+// into src/assets and it appears here on the next build.
+const portraits = import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{jpg,jpeg,png,webp,avif}', {
+  eager: true,
+});
+const portrait = Object.values(portraits)[0]?.default;
+---
+
+<section class="hero wrap">
+  <div class="text">
+    <div class="identity">
+      {
+        portrait && (
+          <Image
+            class="portrait"
+            src={portrait}
+            alt={`Portrait of ${profile.name}`}
+            width={240}
+            height={300}
+            loading="eager"
+            fetchpriority="high"
+          />
+        )
+      }
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="arabic" lang="ar" dir="rtl">{profile.nameArabic}</p>
+      </div>
+    </div>
+    <p class="role">{profile.role}</p>
+    <p class="lede">{profile.lede}</p>
+    {profile.intro.map((paragraph) => <p>{paragraph}</p>)}
+    <p class="actions">
+      <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn" href="#research">Read about my research</a>
+    </p>
+  </div>
+  <LatticeFigure />
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+  }
+
+  .portrait {
+    width: 7.5rem;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+
+  h1 {
+    font: 400 clamp(3rem, 7.2vw, 5.5rem) / 0.98 var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .arabic {
+    margin: 0.6rem 0 0;
+    font:
+      400 1.5rem/1.4 'Geeza Pro',
+      'Noto Naskh Arabic',
+      'Segoe UI',
+      Tahoma,
+      sans-serif;
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  .role {
+    margin: 1.5rem 0 0;
+    color: var(--ink-soft);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  .lede {
+    max-width: 30rem;
+    margin: 1rem 0 1.25rem;
+    font: 400 clamp(1.45rem, 2.4vw, 1.9rem) / 1.28 var(--font-display);
+    text-wrap: balance;
+  }
+
+  .text > p {
+    max-width: 33rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (max-width: 54rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import { profile, site } from '../data/site';
+---
+
+<footer class="wrap">
+  <p>
+    {profile.name}. Updated <time datetime={site.updated.iso}>{site.updated.label}</time>.
+  </p>
+</footer>
+
+<style>
+  footer {
+    margin-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  p {
+    margin: 0;
+    padding-block: 1.5rem 2.5rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+</style>

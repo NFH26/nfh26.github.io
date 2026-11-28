@@ -1,0 +1,36 @@
+---
+import Section from './Section.astro';
+import { publications } from '../data/site';
+---
+
+<Section id="papers" title="Thesis and papers">
+  <div class="list">
+    {
+      publications.map((item) => (
+        <article>
+          <h3>{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+          <p>{item.detail}</p>
+          <p class="soft">{item.status}</p>
+        </article>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .list {
+    display: grid;
+    gap: 2rem;
+  }
+
+  /* Titles in italic, the way a bibliography sets them. */
+  h3 {
+    margin-bottom: 0.4rem;
+    font: italic 400 1.4rem/1.3 var(--font-display);
+    text-wrap: balance;
+  }
+
+  article p:last-child {
+    margin-bottom: 0;
+  }
+</style>

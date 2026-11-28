@@ -1,0 +1,71 @@
+---
+import { nav, site } from '../data/site';
+---
+
+<header class="top wrap">
+  <a class="site" href="/">{site.domain}</a>
+  <nav aria-label="Sections">
+    {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <button type="button" class="theme" data-theme-toggle>Dark</button>
+  </nav>
+</header>
+
+<script>
+  import { initThemeToggle } from '../scripts/theme';
+
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (button) initThemeToggle(button);
+</script>
+
+<style>
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 1.25rem;
+  }
+
+  .site {
+    font: 400 1.3rem/1 var(--font-display);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+  }
+
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .theme {
+    padding: 0.45rem 0.9rem;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: 500 0.9375rem/1 var(--font-body);
+    cursor: pointer;
+  }
+
+  .theme:hover {
+    background: var(--surface);
+  }
+
+  @media (max-width: 30rem) {
+    nav {
+      gap: 0.4rem 1.1rem;
+    }
+  }
+</style>
