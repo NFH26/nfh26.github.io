@@ -1,0 +1,35 @@
+---
+import Section from './Section.astro';
+import { research } from '../data/site';
+
+const { direction } = research;
+---
+
+<Section id="research" title="Research">
+  {research.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <p>
+    {direction.before}<a href={direction.kem.href}>{direction.kem.label}</a>{direction.between}<a
+      href={direction.dsa.href}>{direction.dsa.label}</a
+    >{direction.after}
+  </p>
+  <ul class="topics" aria-label="Research topics">
+    {research.topics.map((topic) => <li>{topic}</li>)}
+  </ul>
+  <p class="soft">{research.tools}</p>
+</Section>
+
+<style>
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .topics li {
+    padding: 0.3rem 0.75rem;
+    border-radius: 0.3rem;
+    background: var(--surface);
+    font-size: 0.9375rem;
+  }
+</style>

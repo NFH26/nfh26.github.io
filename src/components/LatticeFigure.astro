@@ -1,0 +1,98 @@
+---
+// The live figure in the hero: a 2D lattice and a basis that reduces step by step.
+// The starting numbers below match the first basis in scripts/lattice/index.ts.
+---
+
+<figure class="lattice" data-lattice>
+  <canvas
+    data-lattice-canvas
+    role="img"
+    aria-label="A two-dimensional lattice of points with two basis vectors drawn from the origin. The buttons below shorten the basis one step at a time."
+    >A two-dimensional lattice with two basis vectors.</canvas
+  >
+  <div class="controls">
+    <button type="button" class="btn small" data-action="step">Step</button>
+    <button type="button" class="btn small" data-action="run">Reduce</button>
+    <button type="button" class="btn small" data-action="fresh">New basis</button>
+  </div>
+  <p class="status" data-lattice-status aria-live="polite">
+    A long, skewed basis for this lattice. Press Reduce to shorten it.
+  </p>
+  <dl class="readout">
+    <div>
+      <dt>Length of <span class="m">b<sub>1</sub></span></dt>
+      <dd data-readout="len1">6.69</dd>
+    </div>
+    <div>
+      <dt>Length of <span class="m">b<sub>2</sub></span></dt>
+      <dd data-readout="len2">4.17</dd>
+    </div>
+    <div>
+      <dt>Cell area</dt>
+      <dd data-readout="area">1.05</dd>
+    </div>
+  </dl>
+  <figcaption>
+    A lattice in two dimensions. Every basis spans a cell of the same area, so shorter vectors mean a squarer cell.
+    Finding them takes a few steps here. At the dimensions behind ML-KEM and ML-DSA, the best known attacks still rest
+    on this search, and its estimated cost is what the security claims stand on.
+  </figcaption>
+</figure>
+
+<script>
+  import { mountLattice } from '../scripts/lattice';
+
+  document.querySelectorAll<HTMLElement>('[data-lattice]').forEach(mountLattice);
+</script>
+
+<style>
+  .lattice {
+    margin: 0;
+  }
+
+  /* No frame: the points fade into the page. */
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 6 / 5;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .status {
+    max-width: 33rem;
+    min-height: 3.2em;
+    margin: 1rem 0 0;
+  }
+
+  .readout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.25rem;
+    margin: 0.5rem 0 1.25rem;
+  }
+
+  dt {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  figcaption {
+    max-width: 33rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+</style>

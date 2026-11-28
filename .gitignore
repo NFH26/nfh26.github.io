@@ -1,1 +1,17 @@
-node_modules
+# dependencies
+node_modules/
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# build output and caches
+dist/
+.astro/
+
+# local files
+.env
+.env.*
+.DS_Store

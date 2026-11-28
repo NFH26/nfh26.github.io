@@ -1,0 +1,42 @@
+---
+import Section from './Section.astro';
+import { training } from '../data/site';
+---
+
+<Section id="training" title="Training and community">
+  <div class="groups">
+    {
+      training.map((group) => (
+        <div>
+          <h3>{group.heading}</h3>
+          <ul>
+            {group.items.map((item) => (
+              <li>{typeof item === 'string' ? item : <a href={item.href}>{item.label}</a>}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .groups {
+    display: grid;
+    gap: 2rem;
+  }
+
+  h3 {
+    font: 600 1.0625rem/1.4 var(--font-body);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+
+  li a {
+    color: inherit;
+  }
+</style>

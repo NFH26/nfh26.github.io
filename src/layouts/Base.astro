@@ -1,0 +1,85 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { profile, site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Keep utility pages such as the 404 out of search results. */
+  noindex?: boolean;
+}
+
+const { title = site.title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+
+// Structured data: tells search engines this page is about one person,
+// and which other profiles belong to the same person.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  dateModified: site.updated.iso,
+  mainEntity: {
+    '@type': 'Person',
+    name: profile.name,
+    url: site.url,
+    description: profile.lede,
+    sameAs: [profile.links.linkedin.href, profile.links.github.href],
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'Queensland University of Technology' },
+    knowsAbout: [
+      'Lattice-based cryptography',
+      'Cryptanalysis',
+      'Post-quantum cryptography',
+      'Learning With Errors',
+    ],
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.domain} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.lede} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1731" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="me" href={profile.links.linkedin.href} />
+    <link rel="me" href={profile.links.github.href} />
+
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-body" preload />
+
+    <!-- Apply a saved theme before first paint, so the page never flashes the wrong one. -->
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem('nfh-theme');
+        if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,64 @@
+---
+import Section from './Section.astro';
+import { timeline } from '../data/site';
+---
+
+<Section id="background" title="Background">
+  <div class="rows">
+    {
+      timeline.map((entry) => (
+        <div class="row">
+          <div class="when">{entry.when}</div>
+          <div>
+            <h3>{entry.role}</h3>
+            <p class="place">
+              {entry.placeHref ? <a href={entry.placeHref}>{entry.place}</a> : entry.place}
+            </p>
+            {entry.detail && <p>{entry.detail}</p>}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<style>
+  .rows {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.25rem 1.5rem;
+  }
+
+  .when {
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    font: 600 1.0625rem/1.4 var(--font-body);
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+  }
+
+  .place {
+    margin-top: 0;
+    color: var(--ink-soft);
+  }
+
+  .place a {
+    color: inherit;
+  }
+
+  @media (max-width: 30rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
