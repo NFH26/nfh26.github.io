@@ -16,6 +16,10 @@ const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'));
       <button type="button" class="btn small" data-copy-email>Copy address</button>
     </div>
     <div>
+      <a class="address secondary" href={`mailto:${profile.emailSecondary}`}>{profile.emailSecondary}</a>
+      <span class="soft">University address, until I graduate</span>
+    </div>
+    <div>
       <a class="address" href={profile.links.linkedin.href} rel="me noopener">{profile.links.linkedin.label}</a>
     </div>
     <div>
@@ -25,7 +29,7 @@ const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'));
       hasCv && (
         <div>
           <a class="btn" href="/cv.pdf">
-            Download my CV (PDF)
+            Download CV (PDF)
           </a>
         </div>
       )
@@ -53,6 +57,10 @@ const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'));
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
+  }
+
+  .address.secondary {
+    font-size: 1rem;
   }
 
   .address {

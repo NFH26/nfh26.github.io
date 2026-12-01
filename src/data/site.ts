@@ -42,7 +42,7 @@ export const site = {
   description:
     'Nayef Alharbi studies how hard lattice-based cryptography is to break in practice. MPhil in cryptography at QUT, looking for a PhD position starting in 2027.',
   /** Shown in the footer and used as dateModified in the page metadata. */
-  updated: { iso: '2026-11-28', label: 'November 2026' },
+  updated: { iso: '2026-12-01', label: 'December 2026' },
 } as const;
 
 export const profile = {
@@ -54,7 +54,10 @@ export const profile = {
     'I spent more than a decade building and running cryptographic systems for critical infrastructure in Saudi Arabia. Now I work on the other side: I attack the lattice schemes the world is moving to, to find out how much security margin they really have.',
     'I am finishing an MPhil in cryptography at Queensland University of Technology, supervised by Xavier Boyen and Richi Nayak. I am looking for a PhD position in lattice cryptanalysis, starting in 2027.',
   ],
-  email: 'nayef.alharbi@hdr.qut.edu.au',
+  /** Main address. */
+  email: 'alharbinayef1@gmail.com',
+  /** University address. It stops working after graduation. */
+  emailSecondary: 'nayef.alharbi@hdr.qut.edu.au',
   links: {
     linkedin: { label: 'linkedin.com/in/nayefalharbi', href: 'https://www.linkedin.com/in/nayefalharbi' },
     github: { label: 'github.com/NFH26', href: 'https://github.com/NFH26' },
@@ -64,7 +67,7 @@ export const profile = {
 export const research = {
   paragraphs: [
     'My work is on attacks. I want to know what it really costs to break schemes built on Learning With Errors (LWE) at the parameters people deploy, and to back the cost estimates with experiments.',
-    'For my MPhil I implemented and extended SALSA, a transformer-based attack on LWE. I then benchmarked machine learning attacks (SALSA and VERDE) against classical primal and dual attacks on LWE with sparse secrets. The classical attacks dominated on cost in every regime I tested. That result moved my focus to classical and hybrid cryptanalysis.',
+    'For my MPhil I implemented the SALSA and VERDE transformer attacks and benchmarked them against classical primal and dual attacks on LWE with sparse secrets. I ran about 172 experiments, using about 3,000 H100 GPU hours on the QUT cluster. The classical attacks dominated on cost in every regime I tested. That result moved my focus to classical and hybrid cryptanalysis.',
   ],
   /** The PhD direction mentions the two NIST standards, with links so a reader can check them. */
   direction: {
@@ -114,25 +117,31 @@ export const timeline: readonly TimelineEntry[] = [
       'Research degree in lattice cryptanalysis, funded by a KSP scholarship from the Saudi Ministry of Education.',
   },
   {
-    when: '2019 to now',
-    role: 'Researcher',
-    place: 'Center of Excellence in Information Assurance (CoEIA), King Saud University, Riyadh',
-    detail:
-      'On study leave since 2024. Research and advisory work on national planning for the move to post-quantum cryptography. Wrote technical deployment guidance for Kyber and Dilithium in government infrastructure.',
+    when: 'Nov 2023 to now',
+    role: 'Founder and Principal Consultant',
+    place: 'NRS, independent consulting practice',
+    detail: 'PKI advisory, cryptographic reviews and post-quantum migration planning.',
   },
   {
-    when: '2015 to 2019',
-    role: 'Security Leader',
+    when: 'Aug 2018 to now',
+    role: 'Cryptography Expert',
+    place: 'Center of Excellence in Information Assurance (COEIA), King Saud University, Riyadh',
+    detail:
+      'Cryptography and PKI advisory on 20+ projects across government, oil and gas, and IT. Assessed post-quantum risk and advised on migration paths. Ran cryptographic audits. Joined as Cryptography Specialist in August 2018 and was promoted to Cryptography Expert in 2023. On approved study leave since 2024.',
+  },
+  {
+    when: 'Apr 2014 to Aug 2018',
+    role: 'Information Security Specialist and Group Leader',
     place: 'Saudi Aramco, Dhahran',
     detail:
-      'Led cryptographic architecture and security review for critical industrial communication systems. Managed a team of 6 security engineers across PKI and end-to-end encryption projects.',
+      'Designed systems using cryptographic primitives to protect Aramco assets, and worked on PKI with Active Directory.',
   },
   {
-    when: '2012 to 2015',
-    role: 'Cryptography Engineer',
-    place: 'Technology Control Company, Saudi Arabia',
+    when: 'Aug 2012 to Apr 2014',
+    role: 'Software Engineer, Security',
+    place: 'Technology Control Company, Riyadh',
     detail:
-      'Designed and deployed end-to-end encryption for national TETRA radio networks, working with Airbus (Cassidian). Implemented elliptic curve cryptography with fault-attack countermeasures and field-tested it across public safety networks.',
+      "Designed and deployed end-to-end encryption for Saudi Arabia's national TETRA communications with Airbus (formerly Cassidian). Implemented NIST Suite B algorithms (AES, ECDSA, ECDH, SHA-2).",
   },
   {
     when: '2006 to 2012',
@@ -145,7 +154,7 @@ export const training: readonly ListGroup[] = [
   {
     heading: 'Courses',
     items: [
-      'Elliptic Curve Cryptography, 3-month intensive with Scott Vanstone and team, University of Waterloo, 2013',
+      'Elliptic Curve Cryptography, 3-month intensive with Professor Scott Vanstone and his team, University of Waterloo, 2013',
       'Cryptographic Engineering, 5-day intensive, EPFL, Lausanne, 2015',
       'TETRA end-to-end encryption, Cassidian CyberSecurity, 2013',
     ],
