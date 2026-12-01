@@ -141,7 +141,7 @@ export const timeline: readonly TimelineEntry[] = [
     role: 'Software Engineer, Security',
     place: 'Technology Control Company, Riyadh',
     detail:
-      'Designed and deployed end-to-end encryption for Saudi Arabia's national TETRA communications with Airbus (formerly Cassidian). Implemented NIST Suite B algorithms (AES, ECDSA, ECDH, SHA-2).',
+      "Designed and deployed end-to-end encryption for Saudi Arabia's national TETRA communications with Airbus (formerly Cassidian). Implemented NIST Suite B algorithms (AES, ECDSA, ECDH, SHA-2).",
   },
   {
     when: '2006 to 2012',
